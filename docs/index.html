@@ -1,33 +1,38 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CueMode - Professional Teleprompter for VS Code</title>
-    <meta name="description" content="CueMode v3.1.2 - Professional teleprompter extension for VS Code. Fixed: Python # comments inside fenced code blocks no longer rendered as headings.">
-    <meta name="keywords" content="vscode extension, teleprompter, prompter, auto-scroll, live streaming, video recording, content creation, professional teleprompter, screen recording, code presentation, theme cycling, typescript">
+    <meta name="description"
+        content="CueMode v3.1.2 - Professional teleprompter extension for VS Code. Fixed: Python # comments inside fenced code blocks no longer rendered as headings.">
+    <meta name="keywords"
+        content="vscode extension, teleprompter, prompter, auto-scroll, live streaming, video recording, content creation, professional teleprompter, screen recording, code presentation, theme cycling, typescript">
     <meta name="author" content="HDDevTeam">
     <meta name="robots" content="index, follow">
-    
+
     <!-- Open Graph Meta Tags -->
     <meta property="og:title" content="CueMode - Professional Teleprompter for VS Code">
-    <meta property="og:description" content="Transform VS Code into a professional teleprompter. v3.1.2 fixes Python # comments inside code blocks being rendered as headings.">
+    <meta property="og:description"
+        content="Transform VS Code into a professional teleprompter. v3.1.2 fixes Python # comments inside code blocks being rendered as headings.">
     <meta property="og:image" content="https://hddevteam.github.io/cuemode/assets/images/hero-banner.png">
     <meta property="og:url" content="https://hddevteam.github.io/cuemode/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="CueMode">
-    
+
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="CueMode - Professional Teleprompter for VS Code">
-    <meta name="twitter:description" content="Transform VS Code into a professional teleprompter with T key theme cycling, enhanced commands, and seamless auto-scroll controls. Perfect for content creation and livestreams.">
+    <meta name="twitter:description"
+        content="Transform VS Code into a professional teleprompter with T key theme cycling, enhanced commands, and seamless auto-scroll controls. Perfect for content creation and livestreams.">
     <meta name="twitter:image" content="https://hddevteam.github.io/cuemode/assets/images/hero-banner.png">
     <meta name="twitter:site" content="@hddevteam">
-    
+
     <!-- Additional SEO Tags -->
     <link rel="canonical" href="https://hddevteam.github.io/cuemode/">
     <meta name="theme-color" content="#007ACC">
-    
+
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
     {
@@ -58,41 +63,43 @@
       }
     }
     </script>
-    
+
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="./assets/images/icon.png">
-    
+
     <!-- Language Detection & Auto-redirect -->
     <script>
-        (function() {
+        (function () {
             // Check if user manually selected language
             var urlParams = new URLSearchParams(window.location.search);
             if (urlParams.get('lang') !== null) {
                 return; // User manually selected, don't auto-redirect
             }
-            
+
             // Get browser language
             var userLang = navigator.language || navigator.userLanguage;
             var currentPage = window.location.pathname;
-            
+
             // Check if user prefers Chinese and is on English page
-            if ((userLang.toLowerCase().startsWith('zh') || userLang === 'zh-CN' || userLang === 'zh-cn') 
+            if ((userLang.toLowerCase().startsWith('zh') || userLang === 'zh-CN' || userLang === 'zh-cn')
                 && currentPage.indexOf('zh-cn.html') === -1) {
                 // Redirect to Chinese version
                 window.location.href = './zh-cn.html';
             }
         })();
     </script>
-    
+
     <!-- CSS Styles -->
     <link rel="stylesheet" href="./assets/css/style.css">
-    
+
     <!-- Font Awesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
-    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+
     <!-- Additional styles for CueMode specific components -->
     <style>
         .theme-preview {
@@ -101,7 +108,7 @@
             gap: 15px;
             margin-top: 20px;
         }
-        
+
         .theme-card {
             flex: 1;
             min-width: 200px;
@@ -111,20 +118,49 @@
             text-align: center;
             transition: transform 0.3s ease;
         }
-        
+
         .theme-card:hover {
             transform: translateY(-5px);
         }
-        
-        .theme-card.classic { background-color: #1e1e1e; color: #d4d4d4; }
-        .theme-card.inverted { background-color: #ffffff; color: #333333; border: 1px solid #e5e7eb; }
-        .theme-card.midnight { background-color: #0f172a; color: #f8fafc; }
-        .theme-card.sunset { background-color: #431407; color: #ffedd5; }
-        .theme-card.forest { background-color: #064e3b; color: #ecfdf5; }
-        .theme-card.ocean { background-color: #1e3a8a; color: #eff6ff; }
-        .theme-card.rose { background-color: #4c0519; color: #ffe4e6; }
+
+        .theme-card.classic {
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+        }
+
+        .theme-card.inverted {
+            background-color: #ffffff;
+            color: #333333;
+            border: 1px solid #e5e7eb;
+        }
+
+        .theme-card.midnight {
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+
+        .theme-card.sunset {
+            background-color: #431407;
+            color: #ffedd5;
+        }
+
+        .theme-card.forest {
+            background-color: #064e3b;
+            color: #ecfdf5;
+        }
+
+        .theme-card.ocean {
+            background-color: #1e3a8a;
+            color: #eff6ff;
+        }
+
+        .theme-card.rose {
+            background-color: #4c0519;
+            color: #ffe4e6;
+        }
     </style>
 </head>
+
 <body>
     <!-- Navigation -->
     <nav class="navbar">
@@ -140,7 +176,8 @@
                 <a href="#usage" class="nav-link">Usage</a>
                 <a href="#support" class="nav-link">Support</a>
                 <a href="./zh-cn.html?lang=zh" class="nav-link">中文</a>
-                <a href="https://github.com/hddevteam/cuemode" class="nav-link" target="_blank" rel="noopener noreferrer">
+                <a href="https://github.com/hddevteam/cuemode" class="nav-link" target="_blank"
+                    rel="noopener noreferrer">
                     <i class="fab fa-github"></i> GitHub
                 </a>
             </div>
@@ -159,16 +196,17 @@
                     Present Code Like a <span class="highlight">Professional</span>
                 </h1>
                 <p class="hero-description">
-                    The ultimate presentation and dual-screen teleprompter extension tailored for developers. Deliver flawless live demos, record technical tutorials, and read scripts without ever leaving your editor.
+                    The ultimate presentation and dual-screen teleprompter extension tailored for developers. Deliver
+                    flawless live demos, record technical tutorials, and read scripts without ever leaving your editor.
                 </p>
                 <div class="hero-buttons">
-                    <a href="https://marketplace.visualstudio.com/items?itemName=luckyXmobile.cuemode" 
-                       class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                    <a href="https://marketplace.visualstudio.com/items?itemName=luckyXmobile.cuemode"
+                        class="btn btn-primary" target="_blank" rel="noopener noreferrer">
                         <i class="fas fa-download"></i>
                         Install Extension
                     </a>
-                    <a href="https://github.com/hddevteam/cuemode" 
-                       class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+                    <a href="https://github.com/hddevteam/cuemode" class="btn btn-secondary" target="_blank"
+                        rel="noopener noreferrer">
                         <i class="fab fa-github"></i>
                         View Source
                     </a>
@@ -230,8 +268,8 @@
                     Everything you need to deliver high-quality coding sessions intuitively from VS Code.
                 </p>
             </div>
-            
-            
+
+
             <div class="features-grid">
                 <div class="feature-card">
                     <div class="feature-icon">
@@ -239,62 +277,68 @@
                     </div>
                     <h3 class="feature-title">Multi-Slide Presentation</h3>
                     <p class="feature-description">
-                        Format your markdown files into elegant, multi-page slide presentations. Navigate effortlessly using Left/Right arrow keys directly inside VS Code.
+                        Format your markdown files into elegant, multi-page slide presentations. Navigate effortlessly
+                        using Left/Right arrow keys directly inside VS Code.
                     </p>
                 </div>
-                
+
                 <div class="feature-card">
                     <div class="feature-icon">
                         <i class="fas fa-code"></i>
                     </div>
                     <h3 class="feature-title">Authentic Code Formatting</h3>
                     <p class="feature-description">
-                        Preserve your code snippets strictly with true line break markers. No more unreadable word wraps—deliver technical tutorials visually intact.
+                        Preserve your code snippets strictly with true line break markers. No more unreadable word
+                        wraps—deliver technical tutorials visually intact.
                     </p>
                 </div>
-                
+
                 <div class="feature-card">
                     <div class="feature-icon">
                         <i class="fas fa-eye"></i>
                     </div>
                     <h3 class="feature-title">Focus Mode & Auto-Scroll</h3>
                     <p class="feature-description">
-                        Activate precise auto-scrolling with smart line highlighting. Keep your reading rhythm natural, ensuring you never lose your place during a live demo.
+                        Activate precise auto-scrolling with smart line highlighting. Keep your reading rhythm natural,
+                        ensuring you never lose your place during a live demo.
                     </p>
                 </div>
-                
+
                 <div class="feature-card">
                     <div class="feature-icon">
                         <i class="fas fa-globe"></i>
                     </div>
                     <h3 class="feature-title">6-Language Native Support</h3>
                     <p class="feature-description">
-                        Fully localized into English, Chinese, German, French, Japanese, and Korean. Built to be friendly for global and cross-cultural developer teams.
+                        Fully localized into English, Chinese, German, French, Japanese, and Korean. Built to be
+                        friendly for global and cross-cultural developer teams.
                     </p>
                 </div>
-                
+
                 <div class="feature-card">
                     <div class="feature-icon">
                         <i class="fas fa-palette"></i>
                     </div>
                     <h3 class="feature-title">Sleek Professional Themes</h3>
                     <p class="feature-description">
-                        7 strictly designed WCAG-compliant minimal themes (Classic, Midnight, Sunset, etc.) built for high visibility on camera without visual fatigue.
+                        7 strictly designed WCAG-compliant minimal themes (Classic, Midnight, Sunset, etc.) built for
+                        high visibility on camera without visual fatigue.
                     </p>
                 </div>
-                
+
                 <div class="feature-card">
                     <div class="feature-icon">
                         <i class="fas fa-keyboard"></i>
                     </div>
                     <h3 class="feature-title">Seamless Keyboard Control</h3>
                     <p class="feature-description">
-                        Command your workflow intuitively: Space for auto-scroll, arrows to shift presentation pages, T for theme cycling, and F for focus mode.
+                        Command your workflow intuitively: Space for auto-scroll, arrows to shift presentation pages, T
+                        for theme cycling, and F for focus mode.
                     </p>
                 </div>
             </div>
 
-            </div>
+        </div>
         </div>
     </section>
 
@@ -307,7 +351,7 @@
                     Choose from 7 carefully crafted themes designed for optimal presentation visibility
                 </p>
             </div>
-            
+
             <div class="theme-preview">
                 <div class="theme-card classic">
                     <h4>Classic</h4>
@@ -350,16 +394,17 @@
                     Get your professional teleprompter ready in less than 30 seconds
                 </p>
             </div>
-            
+
             <div class="installation-steps">
                 <div class="step">
                     <div class="step-number">1</div>
                     <div class="step-content">
                         <h3 class="step-title">Open VS Code Extensions</h3>
-                        <p class="step-description">Press <kbd>Ctrl+Shift+X</kbd> (Windows/Linux) or <kbd>Cmd+Shift+X</kbd> (macOS)</p>
+                        <p class="step-description">Press <kbd>Ctrl+Shift+X</kbd> (Windows/Linux) or
+                            <kbd>Cmd+Shift+X</kbd> (macOS)</p>
                     </div>
                 </div>
-                
+
                 <div class="step">
                     <div class="step-number">2</div>
                     <div class="step-content">
@@ -367,19 +412,20 @@
                         <p class="step-description">Type "CueMode" or "luckyXmobile.cuemode" in the search bar</p>
                     </div>
                 </div>
-                
+
                 <div class="step">
                     <div class="step-number">3</div>
                     <div class="step-content">
                         <h3 class="step-title">Install & Start Recording</h3>
-                        <p class="step-description">Click Install and start creating professional teleprompter videos immediately</p>
+                        <p class="step-description">Click Install and start creating professional teleprompter videos
+                            immediately</p>
                     </div>
                 </div>
             </div>
-            
+
             <div class="install-button-container">
-                <a href="https://marketplace.visualstudio.com/items?itemName=luckyXmobile.cuemode" 
-                   class="btn btn-primary btn-large" target="_blank" rel="noopener noreferrer">
+                <a href="https://marketplace.visualstudio.com/items?itemName=luckyXmobile.cuemode"
+                    class="btn btn-primary btn-large" target="_blank" rel="noopener noreferrer">
                     <i class="fas fa-download"></i>
                     Install from VS Code Marketplace
                 </a>
@@ -396,7 +442,7 @@
                     Multiple ways to transform your code into presentation mode
                 </p>
             </div>
-            
+
             <div class="usage-methods">
                 <div class="method">
                     <div class="method-icon">
@@ -404,29 +450,29 @@
                     </div>
                     <h3 class="method-title">Right-Click Context Menu</h3>
                     <p class="method-description">
-                        Select text or open any file, right-click to open context menu, 
+                        Select text or open any file, right-click to open context menu,
                         and select "Cue Mode" to enter presentation mode.
                     </p>
                 </div>
-                
+
                 <div class="method">
                     <div class="method-icon">
                         <i class="fas fa-terminal"></i>
                     </div>
                     <h3 class="method-title">Command Palette</h3>
                     <p class="method-description">
-                        Press <kbd>Ctrl+Shift+P</kbd> (Windows/Linux) or <kbd>Cmd+Shift+P</kbd> (macOS) 
+                        Press <kbd>Ctrl+Shift+P</kbd> (Windows/Linux) or <kbd>Cmd+Shift+P</kbd> (macOS)
                         and type "CueMode: Toggle Prompter Mode".
                     </p>
                 </div>
-                
+
                 <div class="method">
                     <div class="method-icon">
                         <i class="fas fa-keyboard"></i>
                     </div>
                     <h3 class="method-title">Keyboard Navigation</h3>
                     <p class="method-description">
-                        Use arrow keys, page up/down, home/end for navigation, 
+                        Use arrow keys, page up/down, home/end for navigation,
                         and press <kbd>Escape</kbd> to exit presentation mode.
                     </p>
                 </div>
@@ -443,7 +489,7 @@
                     CueMode enhances various coding and presentation scenarios
                 </p>
             </div>
-            
+
             <div class="use-cases-grid">
                 <div class="use-case-card">
                     <div class="use-case-icon">
@@ -454,7 +500,7 @@
                         Engage your audience with clear, readable code during live demonstrations and workshops.
                     </p>
                 </div>
-                
+
                 <div class="use-case-card">
                     <div class="use-case-icon">
                         <i class="fas fa-graduation-cap"></i>
@@ -464,7 +510,7 @@
                         Teach programming concepts with enhanced visibility and professional presentation quality.
                     </p>
                 </div>
-                
+
                 <div class="use-case-card">
                     <div class="use-case-icon">
                         <i class="fas fa-video"></i>
@@ -474,7 +520,7 @@
                         Create professional video content with readable fonts and attractive color schemes.
                     </p>
                 </div>
-                
+
                 <div class="use-case-card">
                     <div class="use-case-icon">
                         <i class="fas fa-search"></i>
@@ -484,7 +530,7 @@
                         Focus attention on important code details during team reviews and discussions.
                     </p>
                 </div>
-                
+
                 <div class="use-case-card">
                     <div class="use-case-icon">
                         <i class="fas fa-chalkboard-teacher"></i>
@@ -494,7 +540,7 @@
                         Showcase your work with professional presentation mode for conferences and meetings.
                     </p>
                 </div>
-                
+
                 <div class="use-case-card">
                     <div class="use-case-icon">
                         <i class="fas fa-eye"></i>
@@ -517,7 +563,7 @@
                     Get help and contribute to the CueMode project
                 </p>
             </div>
-            
+
             <div class="support-grid">
                 <div class="support-card">
                     <div class="support-icon">
@@ -527,12 +573,12 @@
                     <p class="support-description">
                         Found a bug or have a feature request? Create an issue on our GitHub repository.
                     </p>
-                    <a href="https://github.com/hddevteam/cuemode/issues" 
-                       class="support-link" target="_blank" rel="noopener noreferrer">
+                    <a href="https://github.com/hddevteam/cuemode/issues" class="support-link" target="_blank"
+                        rel="noopener noreferrer">
                         Open Issues
                     </a>
                 </div>
-                
+
                 <div class="support-card">
                     <div class="support-icon">
                         <i class="fas fa-book"></i>
@@ -541,12 +587,12 @@
                     <p class="support-description">
                         Comprehensive guides, configuration options, and development documentation.
                     </p>
-                    <a href="https://github.com/hddevteam/cuemode#readme" 
-                       class="support-link" target="_blank" rel="noopener noreferrer">
+                    <a href="https://github.com/hddevteam/cuemode#readme" class="support-link" target="_blank"
+                        rel="noopener noreferrer">
                         Read Docs
                     </a>
                 </div>
-                
+
                 <div class="support-card">
                     <div class="support-icon">
                         <i class="fas fa-code-branch"></i>
@@ -555,8 +601,8 @@
                     <p class="support-description">
                         Help improve CueMode by contributing code, translations, or documentation.
                     </p>
-                    <a href="https://github.com/hddevteam/cuemode/blob/main/CONTRIBUTING.md" 
-                       class="support-link" target="_blank" rel="noopener noreferrer">
+                    <a href="https://github.com/hddevteam/cuemode/blob/main/CONTRIBUTING.md" class="support-link"
+                        target="_blank" rel="noopener noreferrer">
                         Contribute
                     </a>
                 </div>
@@ -565,6 +611,11 @@
     </section>
 
     <!-- Footer -->
+    <nav id="hddevteam-cross-promo" data-current="cuemode" data-picks="scriptpace,wristmark,inspirationdraft" data-lang="en" data-limit="3" aria-label="More tools from HD Dev Team">
+      <p>More tools from <a href="https://hddevteam.github.io/en/">HD Dev Team</a>:</p>
+      <p><a href="https://scriptpace.github.io/">ScriptPace</a> · <a href="https://wristmark-app.github.io/">WristMark</a> · <a href="https://inspiration-draft.github.io/">InspirationDraft</a></p>
+    </nav>
+    <script defer src="https://hddevteam.github.io/assets/js/cross-promo.js"></script>
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
@@ -574,38 +625,47 @@
                         <span>CueMode</span>
                     </div>
                     <p class="footer-description">
-                        Transform your VS Code into a professional presentation tool with customizable themes, 
+                        Transform your VS Code into a professional presentation tool with customizable themes,
                         large fonts, and smooth scrolling capabilities.
                     </p>
                 </div>
-                
+
                 <div class="footer-links">
                     <div class="footer-section">
                         <h4 class="footer-title">Resources</h4>
                         <ul class="footer-list">
-                            <li><a href="https://marketplace.visualstudio.com/items?itemName=luckyXmobile.cuemode" target="_blank" rel="noopener noreferrer">VS Code Marketplace</a></li>
-                            <li><a href="https://github.com/hddevteam/cuemode" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
-                            <li><a href="https://github.com/hddevteam/cuemode#readme" target="_blank" rel="noopener noreferrer">Documentation</a></li>
-                            <li><a href="https://github.com/hddevteam/cuemode/blob/main/ROADMAP.md" target="_blank" rel="noopener noreferrer">Roadmap</a></li>
+                            <li><a href="https://marketplace.visualstudio.com/items?itemName=luckyXmobile.cuemode"
+                                    target="_blank" rel="noopener noreferrer">VS Code Marketplace</a></li>
+                            <li><a href="https://github.com/hddevteam/cuemode" target="_blank"
+                                    rel="noopener noreferrer">GitHub Repository</a></li>
+                            <li><a href="https://github.com/hddevteam/cuemode#readme" target="_blank"
+                                    rel="noopener noreferrer">Documentation</a></li>
+                            <li><a href="https://github.com/hddevteam/cuemode/blob/main/ROADMAP.md" target="_blank"
+                                    rel="noopener noreferrer">Roadmap</a></li>
                         </ul>
                     </div>
-                    
+
                     <div class="footer-section">
                         <h4 class="footer-title">Support</h4>
                         <ul class="footer-list">
-                            <li><a href="https://github.com/hddevteam/cuemode/issues" target="_blank" rel="noopener noreferrer">Report Issues</a></li>
-                            <li><a href="https://github.com/hddevteam/cuemode/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contributing</a></li>
-                            <li><a href="https://github.com/hddevteam/cuemode/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">License</a></li>
-                            <li><a href="https://github.com/hddevteam/cuemode/discussions" target="_blank" rel="noopener noreferrer">Discussions</a></li>
+                            <li><a href="https://github.com/hddevteam/cuemode/issues" target="_blank"
+                                    rel="noopener noreferrer">Report Issues</a></li>
+                            <li><a href="https://github.com/hddevteam/cuemode/blob/main/CONTRIBUTING.md" target="_blank"
+                                    rel="noopener noreferrer">Contributing</a></li>
+                            <li><a href="https://github.com/hddevteam/cuemode/blob/main/LICENSE" target="_blank"
+                                    rel="noopener noreferrer">License</a></li>
+                            <li><a href="https://github.com/hddevteam/cuemode/discussions" target="_blank"
+                                    rel="noopener noreferrer">Discussions</a></li>
                         </ul>
                     </div>
                 </div>
             </div>
-            
+
             <div class="footer-bottom">
                 <p>&copy; 2025 hddevteam. Licensed under MIT License.</p>
                 <div class="footer-social">
-                    <a href="https://github.com/hddevteam" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                    <a href="https://github.com/hddevteam" target="_blank" rel="noopener noreferrer"
+                        aria-label="GitHub">
                         <i class="fab fa-github"></i>
                     </a>
                 </div>
@@ -616,4 +676,5 @@
     <!-- JavaScript -->
     <script src="./assets/js/main.js"></script>
 </body>
+
 </html>

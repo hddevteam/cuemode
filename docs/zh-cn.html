@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,7 +9,7 @@
     <meta name="keywords" content="vscode扩展, 提词器, 自动滚动, 直播, 视频录制, 内容创作, 专业提词器, 屏幕录制, 代码演示, 主题循环, typescript">
     <meta name="author" content="HDDevTeam">
     <meta name="robots" content="index, follow">
-    
+
     <!-- Open Graph Meta Tags -->
     <meta property="og:title" content="CueMode - VS Code 专业提词器扩展">
     <meta property="og:description" content="将 VS Code 转变为专业提词器。v3.1.2 修复了代码块中 # 注释被错误渲染为标题的问题。">
@@ -17,18 +18,18 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="CueMode">
     <meta property="og:locale" content="zh_CN">
-    
+
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="CueMode - VS Code 专业提词器">
     <meta name="twitter:description" content="将 VS Code 转换为专业提词器，具有 T 键主题循环、增强命令和无缝自动滚动控制。完美适用于内容创作和直播。">
     <meta name="twitter:image" content="https://hddevteam.github.io/cuemode/assets/images/hero-banner.png">
-    
+
     <!-- Additional SEO Tags -->
     <link rel="canonical" href="https://hddevteam.github.io/cuemode/zh-cn.html">
     <link rel="alternate" href="https://hddevteam.github.io/cuemode/" hreflang="en">
     <link rel="alternate" href="https://hddevteam.github.io/cuemode/zh-cn.html" hreflang="zh-CN">
-    
+
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
     {
@@ -55,54 +56,58 @@
       }
     }
     </script>
-    
+
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="./assets/images/icon.png">
-    
+
     <!-- Language Detection & Auto-redirect -->
     <script>
-        (function() {
+        (function () {
             // Check if user manually selected language
             var urlParams = new URLSearchParams(window.location.search);
             if (urlParams.get('lang') !== null) {
                 return; // User manually selected, don't auto-redirect
             }
-            
+
             // Get browser language
             var userLang = navigator.language || navigator.userLanguage;
             var currentPage = window.location.pathname;
-            
+
             // Check if user doesn't prefer Chinese and is on Chinese page
-            if (!(userLang.toLowerCase().startsWith('zh') || userLang === 'zh-CN' || userLang === 'zh-cn') 
+            if (!(userLang.toLowerCase().startsWith('zh') || userLang === 'zh-CN' || userLang === 'zh-cn')
                 && currentPage.indexOf('zh-cn.html') !== -1) {
                 // Redirect to English version
                 window.location.href = './index.html';
             }
         })();
     </script>
-    
+
     <!-- CSS Styles -->
     <link rel="stylesheet" href="./assets/css/style.css">
-    
+
     <!-- Font Awesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
-    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
     <!-- Chinese font support -->
     <style>
         body {
             font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
         }
-        
+
         .theme-preview {
             display: flex;
             flex-wrap: wrap;
             gap: 15px;
             margin-top: 20px;
         }
-        
+
         .theme-card {
             flex: 1;
             min-width: 200px;
@@ -112,20 +117,49 @@
             text-align: center;
             transition: transform 0.3s ease;
         }
-        
+
         .theme-card:hover {
             transform: translateY(-5px);
         }
-        
-        .theme-card.classic { background-color: #1e1e1e; color: #d4d4d4; }
-        .theme-card.inverted { background-color: #ffffff; color: #333333; border: 1px solid #e5e7eb; }
-        .theme-card.midnight { background-color: #0f172a; color: #f8fafc; }
-        .theme-card.sunset { background-color: #431407; color: #ffedd5; }
-        .theme-card.forest { background-color: #064e3b; color: #ecfdf5; }
-        .theme-card.ocean { background-color: #1e3a8a; color: #eff6ff; }
-        .theme-card.rose { background-color: #4c0519; color: #ffe4e6; }
+
+        .theme-card.classic {
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+        }
+
+        .theme-card.inverted {
+            background-color: #ffffff;
+            color: #333333;
+            border: 1px solid #e5e7eb;
+        }
+
+        .theme-card.midnight {
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+
+        .theme-card.sunset {
+            background-color: #431407;
+            color: #ffedd5;
+        }
+
+        .theme-card.forest {
+            background-color: #064e3b;
+            color: #ecfdf5;
+        }
+
+        .theme-card.ocean {
+            background-color: #1e3a8a;
+            color: #eff6ff;
+        }
+
+        .theme-card.rose {
+            background-color: #4c0519;
+            color: #ffe4e6;
+        }
     </style>
 </head>
+
 <body>
     <!-- Navigation -->
     <nav class="navbar">
@@ -141,7 +175,8 @@
                 <a href="#usage" class="nav-link">使用方法</a>
                 <a href="#support" class="nav-link">支持</a>
                 <a href="./index.html?lang=en" class="nav-link">English</a>
-                <a href="https://github.com/hddevteam/cuemode" class="nav-link" target="_blank" rel="noopener noreferrer">
+                <a href="https://github.com/hddevteam/cuemode" class="nav-link" target="_blank"
+                    rel="noopener noreferrer">
                     <i class="fab fa-github"></i> GitHub
                 </a>
             </div>
@@ -163,13 +198,13 @@
                     为开发者量身打造的终极演示与双屏提词器插件。让你无需离开熟悉的代码编辑器，即可完成完美的技术分享、录制编程教程并无缝阅读讲稿。
                 </p>
                 <div class="hero-buttons">
-                    <a href="https://marketplace.visualstudio.com/items?itemName=luckyXmobile.cuemode" 
-                       class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                    <a href="https://marketplace.visualstudio.com/items?itemName=luckyXmobile.cuemode"
+                        class="btn btn-primary" target="_blank" rel="noopener noreferrer">
                         <i class="fas fa-download"></i>
                         安装扩展
                     </a>
-                    <a href="https://github.com/hddevteam/cuemode" 
-                       class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+                    <a href="https://github.com/hddevteam/cuemode" class="btn btn-secondary" target="_blank"
+                        rel="noopener noreferrer">
                         <i class="fab fa-github"></i>
                         查看源码
                     </a>
@@ -231,8 +266,8 @@
                     全方位重塑您的代码演示体验：从编写到路演，一切浑然天成。
                 </p>
             </div>
-            
-            
+
+
             <div class="features-grid">
                 <div class="feature-card">
                     <div class="feature-icon">
@@ -243,7 +278,7 @@
                         将您的 Markdown 文档瞬间转化为优雅的多页幻灯片。基于分隔符 `---` 轻松分页，在 VS Code 内部通过左右方向键实现无缝翻页演说。
                     </p>
                 </div>
-                
+
                 <div class="feature-card">
                     <div class="feature-icon">
                         <i class="fas fa-code"></i>
@@ -253,7 +288,7 @@
                         精准保留代码片段的原始结构与真实换行效果，无需为了提词器妥协排版，带来原汁原味的技术教程展示体验。
                     </p>
                 </div>
-                
+
                 <div class="feature-card">
                     <div class="feature-icon">
                         <i class="fas fa-eye"></i>
@@ -263,7 +298,7 @@
                         启用智能高亮区域并自定义滚动速率，让阅读节奏保持自然流畅，不论是直播还是长篇演讲都不再迷失上下文。
                     </p>
                 </div>
-                
+
                 <div class="feature-card">
                     <div class="feature-icon">
                         <i class="fas fa-globe"></i>
@@ -273,7 +308,7 @@
                         深度适配中、英、德、法、日、韩六国语言的原生界面，精准契合跨国开源项目开发团队和创作者的使用习惯。
                     </p>
                 </div>
-                
+
                 <div class="feature-card">
                     <div class="feature-icon">
                         <i class="fas fa-palette"></i>
@@ -283,7 +318,7 @@
                         全系重构为沉稳克制的极简风格，7 款精心设计的 WCAG 标准高级主题，保障拍摄画面清爽且消除视觉疲劳与频闪。
                     </p>
                 </div>
-                
+
                 <div class="feature-card">
                     <div class="feature-icon">
                         <i class="fas fa-keyboard"></i>
@@ -295,7 +330,7 @@
                 </div>
             </div>
 
-            </div>
+        </div>
         </div>
     </section>
 
@@ -308,7 +343,7 @@
                     从 7 种精心制作的主题中选择，专为最佳演示可见性设计
                 </p>
             </div>
-            
+
             <div class="theme-preview">
                 <div class="theme-card classic">
                     <h4>经典</h4>
@@ -351,16 +386,17 @@
                     30 秒内开始使用 CueMode
                 </p>
             </div>
-            
+
             <div class="installation-steps">
                 <div class="step">
                     <div class="step-number">1</div>
                     <div class="step-content">
                         <h3 class="step-title">打开 VS Code 扩展</h3>
-                        <p class="step-description">按 <kbd>Ctrl+Shift+X</kbd> (Windows/Linux) 或 <kbd>Cmd+Shift+X</kbd> (macOS)</p>
+                        <p class="step-description">按 <kbd>Ctrl+Shift+X</kbd> (Windows/Linux) 或 <kbd>Cmd+Shift+X</kbd>
+                            (macOS)</p>
                     </div>
                 </div>
-                
+
                 <div class="step">
                     <div class="step-number">2</div>
                     <div class="step-content">
@@ -368,7 +404,7 @@
                         <p class="step-description">在搜索栏中输入 "CueMode" 或 "luckyXmobile.cuemode"</p>
                     </div>
                 </div>
-                
+
                 <div class="step">
                     <div class="step-number">3</div>
                     <div class="step-content">
@@ -377,10 +413,10 @@
                     </div>
                 </div>
             </div>
-            
+
             <div class="install-button-container">
-                <a href="https://marketplace.visualstudio.com/items?itemName=luckyXmobile.cuemode" 
-                   class="btn btn-primary btn-large" target="_blank" rel="noopener noreferrer">
+                <a href="https://marketplace.visualstudio.com/items?itemName=luckyXmobile.cuemode"
+                    class="btn btn-primary btn-large" target="_blank" rel="noopener noreferrer">
                     <i class="fas fa-download"></i>
                     从 VS Code 市场安装
                 </a>
@@ -397,7 +433,7 @@
                     多种方式将您的代码转换为提词器模式
                 </p>
             </div>
-            
+
             <div class="usage-methods">
                 <div class="method">
                     <div class="method-icon">
@@ -409,7 +445,7 @@
                         选择"Cue Mode"进入提词器模式。
                     </p>
                 </div>
-                
+
                 <div class="method">
                     <div class="method-icon">
                         <i class="fas fa-terminal"></i>
@@ -420,7 +456,7 @@
                         并输入"CueMode: Toggle Prompter Mode"。
                     </p>
                 </div>
-                
+
                 <div class="method">
                     <div class="method-icon">
                         <i class="fas fa-keyboard"></i>
@@ -444,7 +480,7 @@
                     CueMode 增强各种编码和演示场景
                 </p>
             </div>
-            
+
             <div class="use-cases-grid">
                 <div class="use-case-card">
                     <div class="use-case-icon">
@@ -455,7 +491,7 @@
                         在现场演示和工作坊中使用清晰易读的代码吸引观众。
                     </p>
                 </div>
-                
+
                 <div class="use-case-card">
                     <div class="use-case-icon">
                         <i class="fas fa-graduation-cap"></i>
@@ -465,7 +501,7 @@
                         使用增强的可见性和专业的演示质量教授编程概念。
                     </p>
                 </div>
-                
+
                 <div class="use-case-card">
                     <div class="use-case-icon">
                         <i class="fas fa-video"></i>
@@ -475,7 +511,7 @@
                         使用易读的字体和吸引人的配色方案创建专业视频内容。
                     </p>
                 </div>
-                
+
                 <div class="use-case-card">
                     <div class="use-case-icon">
                         <i class="fas fa-search"></i>
@@ -485,7 +521,7 @@
                         在团队审查和讨论期间将注意力集中在重要的代码细节上。
                     </p>
                 </div>
-                
+
                 <div class="use-case-card">
                     <div class="use-case-icon">
                         <i class="fas fa-chalkboard-teacher"></i>
@@ -495,7 +531,7 @@
                         在录制和直播中使用专业提词器展示您的内容。
                     </p>
                 </div>
-                
+
                 <div class="use-case-card">
                     <div class="use-case-icon">
                         <i class="fas fa-eye"></i>
@@ -518,7 +554,7 @@
                     获取帮助并为 CueMode 项目做出贡献
                 </p>
             </div>
-            
+
             <div class="support-grid">
                 <div class="support-card">
                     <div class="support-icon">
@@ -528,12 +564,12 @@
                     <p class="support-description">
                         发现错误或有功能请求？在我们的 GitHub 仓库中创建问题。
                     </p>
-                    <a href="https://github.com/hddevteam/cuemode/issues" 
-                       class="support-link" target="_blank" rel="noopener noreferrer">
+                    <a href="https://github.com/hddevteam/cuemode/issues" class="support-link" target="_blank"
+                        rel="noopener noreferrer">
                         提交问题
                     </a>
                 </div>
-                
+
                 <div class="support-card">
                     <div class="support-icon">
                         <i class="fas fa-book"></i>
@@ -542,12 +578,12 @@
                     <p class="support-description">
                         全面的指南、配置选项和开发文档。
                     </p>
-                    <a href="https://github.com/hddevteam/cuemode#readme" 
-                       class="support-link" target="_blank" rel="noopener noreferrer">
+                    <a href="https://github.com/hddevteam/cuemode#readme" class="support-link" target="_blank"
+                        rel="noopener noreferrer">
                         阅读文档
                     </a>
                 </div>
-                
+
                 <div class="support-card">
                     <div class="support-icon">
                         <i class="fas fa-code-branch"></i>
@@ -556,8 +592,8 @@
                     <p class="support-description">
                         通过贡献代码、翻译或文档来帮助改进 CueMode。
                     </p>
-                    <a href="https://github.com/hddevteam/cuemode/blob/main/CONTRIBUTING.md" 
-                       class="support-link" target="_blank" rel="noopener noreferrer">
+                    <a href="https://github.com/hddevteam/cuemode/blob/main/CONTRIBUTING.md" class="support-link"
+                        target="_blank" rel="noopener noreferrer">
                         参与贡献
                     </a>
                 </div>
@@ -566,6 +602,11 @@
     </section>
 
     <!-- Footer -->
+    <nav id="hddevteam-cross-promo" data-current="cuemode" data-picks="scriptpace,wristmark,inspirationdraft" data-lang="zh-Hans" data-limit="3" aria-label="由 HD Dev Team 打造的其他工具">
+      <p>由 <a href="https://hddevteam.github.io/">HD Dev Team</a> 打造 · 也可看看：</p>
+      <p><a href="https://scriptpace.github.io/">稿随 ScriptPace</a> · <a href="https://wristmark-app.github.io/">时扣 WristMark</a> · <a href="https://inspiration-draft.github.io/">灵感稿 InspirationDraft</a></p>
+    </nav>
+    <script defer src="https://hddevteam.github.io/assets/js/cross-promo.js"></script>
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
@@ -579,34 +620,43 @@
                         将您的 VS Code 转换为专业的演示工具。
                     </p>
                 </div>
-                
+
                 <div class="footer-links">
                     <div class="footer-section">
                         <h4 class="footer-title">资源</h4>
                         <ul class="footer-list">
-                            <li><a href="https://marketplace.visualstudio.com/items?itemName=luckyXmobile.cuemode" target="_blank" rel="noopener noreferrer">VS Code 市场</a></li>
-                            <li><a href="https://github.com/hddevteam/cuemode" target="_blank" rel="noopener noreferrer">GitHub 仓库</a></li>
-                            <li><a href="https://github.com/hddevteam/cuemode#readme" target="_blank" rel="noopener noreferrer">文档</a></li>
-                            <li><a href="https://github.com/hddevteam/cuemode/blob/main/ROADMAP.md" target="_blank" rel="noopener noreferrer">路线图</a></li>
+                            <li><a href="https://marketplace.visualstudio.com/items?itemName=luckyXmobile.cuemode"
+                                    target="_blank" rel="noopener noreferrer">VS Code 市场</a></li>
+                            <li><a href="https://github.com/hddevteam/cuemode" target="_blank"
+                                    rel="noopener noreferrer">GitHub 仓库</a></li>
+                            <li><a href="https://github.com/hddevteam/cuemode#readme" target="_blank"
+                                    rel="noopener noreferrer">文档</a></li>
+                            <li><a href="https://github.com/hddevteam/cuemode/blob/main/ROADMAP.md" target="_blank"
+                                    rel="noopener noreferrer">路线图</a></li>
                         </ul>
                     </div>
-                    
+
                     <div class="footer-section">
                         <h4 class="footer-title">支持</h4>
                         <ul class="footer-list">
-                            <li><a href="https://github.com/hddevteam/cuemode/issues" target="_blank" rel="noopener noreferrer">报告问题</a></li>
-                            <li><a href="https://github.com/hddevteam/cuemode/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">参与贡献</a></li>
-                            <li><a href="https://github.com/hddevteam/cuemode/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">许可证</a></li>
-                            <li><a href="https://github.com/hddevteam/cuemode/discussions" target="_blank" rel="noopener noreferrer">讨论</a></li>
+                            <li><a href="https://github.com/hddevteam/cuemode/issues" target="_blank"
+                                    rel="noopener noreferrer">报告问题</a></li>
+                            <li><a href="https://github.com/hddevteam/cuemode/blob/main/CONTRIBUTING.md" target="_blank"
+                                    rel="noopener noreferrer">参与贡献</a></li>
+                            <li><a href="https://github.com/hddevteam/cuemode/blob/main/LICENSE" target="_blank"
+                                    rel="noopener noreferrer">许可证</a></li>
+                            <li><a href="https://github.com/hddevteam/cuemode/discussions" target="_blank"
+                                    rel="noopener noreferrer">讨论</a></li>
                         </ul>
                     </div>
                 </div>
             </div>
-            
+
             <div class="footer-bottom">
                 <p>&copy; 2025 hddevteam. 根据 MIT 许可证授权。</p>
                 <div class="footer-social">
-                    <a href="https://github.com/hddevteam" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                    <a href="https://github.com/hddevteam" target="_blank" rel="noopener noreferrer"
+                        aria-label="GitHub">
                         <i class="fab fa-github"></i>
                     </a>
                 </div>
@@ -617,4 +667,5 @@
     <!-- JavaScript -->
     <script src="./assets/js/main.js"></script>
 </body>
+
 </html>
