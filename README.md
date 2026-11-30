@@ -396,3 +396,15 @@ If CueMode has helped your content creation, please consider:
 ---
 
 **Make your presentations more professional, make your content shine!** 🎬✨
+
+---
+
+## More from HD Dev Team
+
+We also build tools for related everyday workflows:
+
+- [ScriptPace](https://scriptpace.github.io/)
+- [WristMark](https://wristmark-app.github.io/)
+- [DisplayPreset](https://displayset.github.io/)
+
+👉 [Browse all products, open-source projects, and extensions by platform](https://hddevteam.github.io/en/)

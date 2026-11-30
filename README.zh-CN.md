@@ -290,3 +290,15 @@ CueMode 为现代内容创作者提供专业的提词器功能：
 ---
 
 **让您的演示更专业，让您的内容更出色！** 🎬✨
+
+---
+
+## 我们还打造了这些工具
+
+HD Dev Team 也在维护这些相邻场景的产品：
+
+- [稿随 ScriptPace](https://scriptpace.github.io/)
+- [时扣 WristMark](https://wristmark-app.github.io/)
+- [DisplayPreset](https://displayset.github.io/)
+
+👉 [按平台浏览全部产品、开源项目与扩展](https://hddevteam.github.io/)
